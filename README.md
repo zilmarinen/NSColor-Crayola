@@ -1,70 +1,54 @@
-# NSColor-Crayola
+# NSColorCrayola
+==============
 
-A Swift package for macOS 26 that adds named [Crayola](https://en.wikipedia.org/wiki/Crayola_colors) colors to AppKit's `NSColor`.
+A Swift package providing `NSColor` extensions for Crayola colors. Because everybody loves Crayola!
 
-Each color is a case on a `String` enum — e.g. `NSColor.Crayola.absoluteZero` — whose raw value is the color's hex code, and can be turned into an `NSColor` with a single convenience initialiser. The color list is generated once from the bundled JSON resource and compiled into the package, so nothing is read from disk at runtime.
+- 273 Crayola colors.
 
-## Requirements
+The Crayola color list is the property of Crayola Inc. Usage in a commercial application is at your own risk and I accept no liability. `NSColorCrayola` is written as a programming exercise and not intended for profit.
 
-| Requirement | Version  |
-| ----------- | -------- |
-| macOS       | 26.0+    |
-| Swift       | 6.2+     |
+Requirements
+------------
 
-## Installation
+- macOS 12 or later
+- Swift 6.4 or later
 
-### Swift Package Manager
+Usage
+-----
 
-Add the package to the `dependencies` of your `Package.swift`:
+Add the package to your `Package.swift`:
 
 ```swift
 dependencies: [
-	.package(url: "https://github.com/zilmarinen/NSColor-Crayola.git", from: "1.0")
-]
+	.package(url: "https://github.com/CaptainRedmuff/NSColor-Crayola.git", from: "1.0.0"),
+],
 ```
 
-and the product to your target:
+and add `NSColorCrayola to your target's dependencies. Then:
 
 ```swift
-.target(
-	name: "MyApp",
-	dependencies: [
-		.product(name: "NSColorCrayola", package: "NSColor-Crayola")
-	]
-)
-```
-
-### Xcode
-
-Choose **File → Add Package Dependencies…**, enter `https://github.com/zilmarinen/NSColor-Crayola.git`, and add the `NSColorCrayola` library to your target.
-
-## Usage
-
-```swift
-import AppKit
 import NSColorCrayola
 
-//A Crayola color.
-let absoluteZero = NSColor(crayola: .absoluteZero)
+// Create a color from a Crayola color.
+let crayolaColor = NSColor(.bigDipORuby)
 
-//Any color from a hex string, with or without the leading "#".
-let custom = NSColor(hex: "#f4ed47")
-let customAgain = NSColor("f4ed47")
+// Create a color from a hexadecimal color string.
+let customColor = NSColor(hex: "#f4ed47")
 ```
 
-Because the enums are `String` enums whose raw value is the hex code, you can also build a color straight from the raw value:
+The `NSColor.Crayola` enum is `CaseIterable`, and the raw value of each case is the color's hex code:
 
 ```swift
-let rawValue = NSColor.Crayola.banana.rawValue //"#ffd12a"
-let banana = NSColor(hex: rawValue)
+NSColor.Crayola.boogerBuster.rawValue // "#dde26a"
+NSColor.Crayola.allCases.count  // 273
 ```
 
-## Available colors
+Color Data
+----------
 
-- `NSColor.Crayola` — 273 Crayola colors.
+The color lists are stored as JSON in `Sources/Resources/Crayola.json`. The `NSColor` extensions in `Sources/Extensions/NSColor` are generated from these files; each entry has a `name` (lower camel case) and a six digit lowercase `hex` value.
 
-The full list lives in `Sources/Resources/crayola.json`.
+License
+-------
 
-## License
-
-MIT — see [LICENSE](LICENSE). The Crayola color list is the property of Crayola LLC; usage in a commercial application is at your own risk.
+See [LICENSE](LICENSE).
